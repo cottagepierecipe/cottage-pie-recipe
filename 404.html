@@ -239,7 +239,7 @@ body.printview .page[data-page="/cottage-pie-recipe/"] .wrap > *:not(.recipe-car
       <a href="/cottage-pie-variations/" data-nav>Variations</a> <a href="/blog/" data-nav>Blog</a>
       <a href="/faqs/" data-nav>FAQs</a>
       <a href="/about/" data-nav>About</a>
-      <a href="/contact/" data-nav>Contact</a>
+      <a href="/contact/" data-nav>Contact</a> <a href="/privacy-policy/" data-nav>Privacy Policy</a>
     </nav>
     <button class="btn timer-head-btn" id="headTimerBtn" aria-label="Open cooking timer">⏱ Timer: <span id="headTimerStatus">none running</span></button>
   </div>
@@ -286,7 +286,7 @@ body.printview .page[data-page="/cottage-pie-recipe/"] .wrap > *:not(.recipe-car
 <!-- Cookie bar -->
 <div class="cookiebar" id="cookieBar" role="dialog" aria-label="Cookie preferences">
 <strong>Your privacy on this site</strong>
-<p style="margin:6px 0">This site uses local storage on your device for the cooking timer and to remember your preferences. No analytics or advertising cookies are active. You can change your mind at any time in Cookie Settings.</p>
+<p style="margin:6px 0">This site uses local storage on your device for the cooking timer and to remember your preferences. No analytics cookies are used. When adverts are served, Google AdSense may set advertising cookies, as described in the Cookie Policy. You can change your mind at any time in Cookie Settings.</p>
 <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn btn-primary btn-small" id="ckAccept">That's fine</button><a class="btn btn-ghost btn-small" href="/cookie-policy/" data-nav>Cookie Policy &amp; Settings</a></div>
 </div>
 
@@ -444,7 +444,7 @@ if(ckA) ckA.checked=!!prefs.analytics; if(ckM) ckM.checked=!!prefs.marketing;
 /* No auto-popup: nothing on this site tracks you, so the preference panel opens only when you ask for it (footer button) and never covers the page's main content or buttons on arrival. */
 var _g_ckAccept=document.getElementById("ckAccept"); if(_g_ckAccept) _g_ckAccept.addEventListener("click",function(){ prefs.seen=true; try{localStorage.setItem("cpr_cookie_prefs",JSON.stringify(prefs));}catch(e){} document.getElementById("cookieBar").classList.remove("show"); });
 var _g_footCookieBtn=document.getElementById("footCookieBtn"); if(_g_footCookieBtn) _g_footCookieBtn.addEventListener("click",function(){ document.getElementById("cookieBar").classList.add("show"); document.getElementById("ckAccept").focus(); });
-var ckSave=document.getElementById("ckSave"); if(ckSave) ckSave.addEventListener("click",function(){ prefs.analytics=ckA.checked; prefs.marketing=ckM.checked; prefs.seen=true; try{localStorage.setItem("cpr_cookie_prefs",JSON.stringify(prefs));}catch(e){} document.getElementById("ckMsg").textContent="Saved. No analytics or marketing cookies are active on this site, so nothing new has been switched on."; document.getElementById("cookieBar").classList.remove("show"); });
+var ckSave=document.getElementById("ckSave"); if(ckSave) ckSave.addEventListener("click",function(){ prefs.analytics=ckA.checked; prefs.marketing=ckM.checked; prefs.seen=true; try{localStorage.setItem("cpr_cookie_prefs",JSON.stringify(prefs));}catch(e){} document.getElementById("ckMsg").textContent="Saved. This website sets no analytics or marketing cookies of its own, so nothing new has been switched on."; document.getElementById("cookieBar").classList.remove("show"); });
 var ckReset=document.getElementById("ckReset"); if(ckReset) ckReset.addEventListener("click",function(){ localStorage.removeItem("cpr_cookie_prefs"); localStorage.removeItem(LS); timers=[]; renderTimers(); document.getElementById("ckMsg").textContent="Cleared. Timers and preferences stored on this device have been removed."; });
 
 document.querySelectorAll("img").forEach(function(im){ if(!im.hasAttribute("decoding")) im.setAttribute("decoding","async"); if(!im.classList.contains("main") && !im.hasAttribute("loading")) im.setAttribute("loading","lazy"); });
